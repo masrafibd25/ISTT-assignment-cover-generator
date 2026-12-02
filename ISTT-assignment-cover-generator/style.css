@@ -1401,3 +1401,152 @@ body {
     break-after: avoid !important;
   }
 }
+
+/* ==========================================================================
+   Additive Mobile Polish for iOS (iPhone) & Android Devices
+   (Appended without altering existing desktop, A4 sheet, or print rules)
+   ========================================================================== */
+
+/* Dynamic viewport height support for modern mobile browsers */
+.workspace {
+  height: calc(100dvh - 62px);
+}
+
+@media (max-width: 1024px) {
+  .workspace {
+    height: calc(100dvh - 110px);
+  }
+}
+
+/* iPhone notch / home-bar safe areas where supported */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .app-header {
+    padding-left: max(14px, env(safe-area-inset-left));
+    padding-right: max(14px, env(safe-area-inset-right));
+  }
+
+  .mobile-tabs {
+    padding-left: max(12px, env(safe-area-inset-left));
+    padding-right: max(12px, env(safe-area-inset-right));
+  }
+
+  .toast {
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    right: calc(20px + env(safe-area-inset-right));
+  }
+}
+
+/* Touch comfort & smooth scrolling on iOS / Android */
+.editor-scroll,
+.preview-viewport,
+.modal-body,
+.editor-nav {
+  -webkit-overflow-scrolling: touch;
+}
+
+.btn,
+.mobile-tab,
+.nav-pill,
+.icon-btn,
+.preset-btn,
+.segmented button {
+  touch-action: manipulation;
+}
+
+/* Compact phones (Android & iPhone standard/mini/Pro widths) */
+@media (max-width: 640px) {
+  .app-header {
+    height: auto;
+    min-height: 56px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .brand-title {
+    font-size: 14px;
+  }
+
+  .app-header-right {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .editor-scroll {
+    padding: 12px;
+  }
+
+  .control-card {
+    padding: 12px;
+  }
+
+  /* Prevent iOS Safari auto-zoom on input focus while keeping desktop compact */
+  .field input[type="text"],
+  .field textarea,
+  .field select {
+    font-size: 16px;
+  }
+
+  .logo-manager {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-toolbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .preview-viewport {
+    padding: 14px 10px 24px;
+  }
+
+  .modal-dialog {
+    max-height: 94vh;
+    border-radius: var(--radius-md);
+  }
+
+  .modal-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .modal-body {
+    padding: 12px;
+  }
+}
+
+/* Very narrow phones (e.g., 320px - 375px screens) */
+@media (max-width: 375px) {
+  .brand-logo-slot {
+    width: 34px;
+    height: 30px;
+  }
+
+  .brand-logo-slot img {
+    max-width: 34px;
+    max-height: 30px;
+  }
+
+  .btn {
+    padding: 6px 8px;
+    font-size: 11.5px;
+  }
+
+  .welcome-card {
+    padding: 22px 16px;
+  }
+
+  .welcome-title {
+    font-size: 19px;
+  }
+}
