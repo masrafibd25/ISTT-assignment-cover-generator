@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ISTT — Smart Assignment Cover Page Generator</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Welcome Intro Splash Screen -->
+    <div
+      id="welcome-overlay"
+      class="welcome-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Welcome Screen"
+    >
+      <div class="welcome-card">
+        <div class="welcome-logo-slot" id="welcome-logo-slot"></div>
+        <p class="welcome-kicker">Academic Document Suite</p>
+        <h1 class="welcome-title">ISTT Assignment Cover Generator</h1>
+        <p class="welcome-subtitle">
+          Department of Computer Science &amp; Engineering (CSE) — Precision A4
+          Academic Formatting &amp; Print Engine
+        </p>
+        <div class="welcome-progress-track" aria-hidden="true">
+          <div class="welcome-progress-bar"></div>
+        </div>
+        <div class="welcome-actions"></div>
+        <div class="welcome-credits">
+          <p class="welcome-credits-heading">Credits &amp; Acknowledgements</p>
+          <div class="welcome-credits-group">
+            <p class="welcome-credits-role">Idea &amp; Design Inspiration</p>
+            <p class="welcome-credits-names">
+              Md. Masrafi Bin Habib, Najmun Hossain Nabil &amp; Md Ahsan Habib
+            </p>
+          </div>
+          <div class="welcome-credits-group">
+            <p class="welcome-credits-role">Website Design &amp; Development</p>
+            <p class="welcome-credits-names">Md. Masrafi Bin Habib</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Application Navigation Bar (Hidden during print) -->
+    <header class="app-header no-print">
+      <div class="app-header-left">
+        <div class="brand-logo-slot" id="header-logo-slot"></div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-title">ISTT Cover Studio</span>
+            <span class="brand-pill">A4 • 210×297mm</span>
+          </div>
+          <p class="brand-sub">
+            Department of Computer Science &amp; Engineering
+          </p>
+        </div>
+      </div>
+
+      <div class="app-header-center">
+        <span id="autosave-indicator" class="autosave-badge" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="autosave-text">Saved locally</span>
+        </span>
+      </div>
+
+      <div class="app-header-right">
+        <button
+          type="button"
+          id="btn-reset-all"
+          class="btn btn-ghost"
+          title="Reset all fields and styles to default ISTT template"
+        >
+          Reset Template
+        </button>
+        <button
+          type="button"
+          id="btn-print-preview"
+          class="btn btn-secondary"
+          title="Open full-scale print preview"
+        >
+          Print Preview
+        </button>
+        <button
+          type="button"
+          id="btn-export-pdf"
+          class="btn btn-primary"
+          title="Save or Print as A4 PDF"
+        >
+          Download / Print PDF
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile View Switcher (Visible on screens <= 1024px) -->
+    <div
+      class="mobile-tabs no-print"
+      role="tablist"
+      aria-label="Workspace View"
+    >
+      <button
+        type="button"
+        class="mobile-tab active"
+        data-view="editor"
+        role="tab"
+        aria-selected="true"
+      >
+        1. Edit Details
+      </button>
+      <button
+        type="button"
+        class="mobile-tab"
+        data-view="preview"
+        role="tab"
+        aria-selected="false"
+      >
+        2. Live A4 Preview
+      </button>
+    </div>
+
+    <!-- Main Split-Screen Workspace -->
+    <main class="workspace" id="workspace">
+      <!-- LEFT PANEL: Editor Controls -->
+      <aside
+        class="editor-panel no-print"
+        id="editor-panel"
+        aria-label="Cover Page Editor"
+      >
+        <nav class="editor-nav" aria-label="Editor Sections">
+          <button type="button" class="nav-pill active" data-tab="content">
+            Content
+          </button>
+          <button type="button" class="nav-pill" data-tab="people">
+            Submitted To / By
+          </button>
+          <button type="button" class="nav-pill" data-tab="branding">
+            Logos &amp; Institute
+          </button>
+          <button type="button" class="nav-pill" data-tab="design">
+            Typography &amp; Layout
+          </button>
+        </nav>
+
+        <div class="editor-scroll">
+          <!-- TAB 1: ASSIGNMENT, COURSE & ACADEMIC DETAILS -->
+          <section class="editor-tab-pane active" id="tab-content">
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Document &amp; Assignment Title</h2>
+                <label class="toggle-inline">
+                  <input
+                    type="checkbox"
+                    data-vis="showAssignmentTitle"
+                    checked
+                  />
+                  <span>Show Title Box</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="field-docType">Document Heading</label>
+                  <input type="text" id="field-docType" data-key="docType" />
+                </div>
+                <div class="field">
+                  <label for="field-assignmentTitleLabel"
+                    >Title Box Label</label
+                  >
+                  <input
+                    type="text"
+                    id="field-assignmentTitleLabel"
+                    data-key="assignmentTitleLabel"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-assignmentTitle">Assignment Title</label>
+                  <textarea
+                    id="field-assignmentTitle"
+                    data-key="assignmentTitle"
+                    rows="2"
+                  ></textarea>
+                </div>
+                <div class="field full">
+                  <label for="field-assignmentTopic"
+                    >Subtitle / Topic (Optional)</label
+                  >
+                  <input
+                    type="text"
+                    id="field-assignmentTopic"
+                    data-key="assignmentTopic"
+                    placeholder="Leave blank to omit topic line"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Course Information</h2>
+                <label class="toggle-inline">
+                  <input type="checkbox" data-vis="showCourseInfo" checked />
+                  <span>Visible</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="field-courseSectionLabel">Section Heading</label>
+                  <input
+                    type="text"
+                    id="field-courseSectionLabel"
+                    data-key="courseSectionLabel"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-courseTitle">Course Title</label>
+                  <input
+                    type="text"
+                    id="field-courseTitle"
+                    data-key="courseTitle"
+                  />
+                </div>
+                <div class="field">
+                  <label for="field-courseCode">Course Code</label>
+                  <input
+                    type="text"
+                    id="field-courseCode"
+                    data-key="courseCode"
+                  />
+                </div>
+                <div class="field">
+                  <label for="field-program">Program</label>
+                  <input type="text" id="field-program" data-key="program" />
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Academic Information</h2>
+                <label class="toggle-inline">
+                  <input type="checkbox" data-vis="showAcademicInfo" checked />
+                  <span>Visible</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="field-academicSectionLabel"
+                    >Section Heading</label
+                  >
+                  <input
+                    type="text"
+                    id="field-academicSectionLabel"
+                    data-key="academicSectionLabel"
+                  />
+                </div>
+                <div class="field">
+                  <label for="field-semester">Semester</label>
+                  <input type="text" id="field-semester" data-key="semester" />
+                </div>
+                <div class="field">
+                  <label for="field-academicSession">Academic Session</label>
+                  <input
+                    type="text"
+                    id="field-academicSession"
+                    data-key="academicSession"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-submissionDate">Submission Date</label>
+                  <input
+                    type="text"
+                    id="field-submissionDate"
+                    data-key="submissionDate"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: SUBMITTED TO & SUBMITTED BY -->
+          <section class="editor-tab-pane" id="tab-people">
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Submitted To (Instructor)</h2>
+                <label class="toggle-inline">
+                  <input type="checkbox" data-vis="showSubmittedTo" checked />
+                  <span>Visible</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="field-submittedToLabel">Block Heading</label>
+                  <input
+                    type="text"
+                    id="field-submittedToLabel"
+                    data-key="submittedToLabel"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-teacherName">Teacher's Name</label>
+                  <input
+                    type="text"
+                    id="field-teacherName"
+                    data-key="teacherName"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-teacherDesignation">Designation</label>
+                  <input
+                    type="text"
+                    id="field-teacherDesignation"
+                    data-key="teacherDesignation"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-teacherDepartment"
+                    >Department (Optional)</label
+                  >
+                  <input
+                    type="text"
+                    id="field-teacherDepartment"
+                    data-key="teacherDepartment"
+                    placeholder="Optional department line"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-teacherInstitution">Institution Name</label>
+                  <input
+                    type="text"
+                    id="field-teacherInstitution"
+                    data-key="teacherInstitution"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Submitted By (Student)</h2>
+                <label class="toggle-inline">
+                  <input type="checkbox" data-vis="showSubmittedBy" checked />
+                  <span>Visible</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="field-submittedByLabel">Block Heading</label>
+                  <input
+                    type="text"
+                    id="field-submittedByLabel"
+                    data-key="submittedByLabel"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-studentName">Student Name</label>
+                  <input
+                    type="text"
+                    id="field-studentName"
+                    data-key="studentName"
+                  />
+                </div>
+                <div class="field">
+                  <label for="field-studentId">Student ID / Roll</label>
+                  <input
+                    type="text"
+                    id="field-studentId"
+                    data-key="studentId"
+                  />
+                </div>
+                <div class="field">
+                  <label for="field-studentProgram">Program (Optional)</label>
+                  <input
+                    type="text"
+                    id="field-studentProgram"
+                    data-key="studentProgram"
+                    placeholder="Optional program line"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-studentDepartment">Department</label>
+                  <input
+                    type="text"
+                    id="field-studentDepartment"
+                    data-key="studentDepartment"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Signature &amp; Footer</h2>
+                <label class="toggle-inline">
+                  <input type="checkbox" data-vis="showSignature" checked />
+                  <span>Show Signature</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="field-signatureLabel">Signature Label</label>
+                  <input
+                    type="text"
+                    id="field-signatureLabel"
+                    data-key="signatureLabel"
+                  />
+                </div>
+                <div class="field">
+                  <label class="toggle-inline" style="margin-top: 22px">
+                    <input type="checkbox" data-vis="showFooter" checked />
+                    <span>Show Page Footer</span>
+                  </label>
+                </div>
+                <div class="field full">
+                  <label for="field-footerText">Footer Text</label>
+                  <input
+                    type="text"
+                    id="field-footerText"
+                    data-key="footerText"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 3: DUAL LOGOS, ALIGNMENT & INSTITUTE -->
+          <section class="editor-tab-pane" id="tab-branding">
+            <!-- A. Website Branding Logo (Header + Welcome Screen) -->
+            <div class="control-card" id="card-web-logo">
+              <div class="card-header">
+                <h2>A. Website Branding Logo</h2>
+                <span class="badge-subtle">Header &amp; Welcome</span>
+              </div>
+              <p class="helper-text">
+                Controls only the website top bar and welcome screen.
+                Recommended: <strong>PNG</strong> (transparent) or
+                <strong>SVG</strong> (max 3 MB).
+              </p>
+              <div class="logo-manager">
+                <div class="logo-preview-box" id="web-logo-preview"></div>
+                <div class="logo-controls">
+                  <div class="logo-btn-row">
+                    <label
+                      class="btn btn-secondary btn-sm file-btn"
+                      for="web-logo-file"
+                    >
+                      Replace Website Logo
+                    </label>
+                    <input
+                      type="file"
+                      id="web-logo-file"
+                      accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml"
+                      hidden
+                    />
+                    <button
+                      type="button"
+                      id="btn-default-web-logo"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      Default
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-remove-web-logo"
+                      class="btn btn-ghost btn-sm text-danger"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                  <p class="error-inline" id="web-logo-error" role="alert"></p>
+                </div>
+              </div>
+
+              <!-- Staged Preview Before Applying -->
+              <div class="staged-box" id="web-logo-staged" hidden>
+                <div class="staged-header">
+                  <span>Preview Before Applying</span>
+                  <span class="staged-meta" id="web-logo-staged-meta"></span>
+                </div>
+                <div class="staged-body">
+                  <div class="staged-thumb" id="web-logo-staged-thumb"></div>
+                  <div class="staged-actions">
+                    <button
+                      type="button"
+                      id="btn-apply-web-logo"
+                      class="btn btn-primary btn-sm"
+                    >
+                      Apply Website Logo
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-cancel-web-logo"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- B. Institute / University Logo (A4 Assignment Cover) -->
+            <div class="control-card" id="card-inst-logo">
+              <div class="card-header">
+                <h2>B. Institute / University Logo</h2>
+                <label class="toggle-inline">
+                  <input type="checkbox" data-vis="showLogo" checked />
+                  <span>Show on A4</span>
+                </label>
+              </div>
+              <p class="helper-text">
+                Controls only the A4 cover page and print/PDF output.
+                Recommended: <strong>PNG</strong> (transparent) or
+                <strong>SVG</strong> (max 5 MB).
+              </p>
+              <div class="logo-manager">
+                <div class="logo-preview-box" id="inst-logo-preview"></div>
+                <div class="logo-controls">
+                  <div class="logo-btn-row">
+                    <label
+                      class="btn btn-secondary btn-sm file-btn"
+                      for="inst-logo-file"
+                    >
+                      Replace Cover Logo
+                    </label>
+                    <input
+                      type="file"
+                      id="inst-logo-file"
+                      accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml"
+                      hidden
+                    />
+                    <button
+                      type="button"
+                      id="btn-default-inst-logo"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      Default
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-remove-inst-logo"
+                      class="btn btn-ghost btn-sm text-danger"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                  <p class="error-inline" id="inst-logo-error" role="alert"></p>
+                </div>
+              </div>
+
+              <!-- Staged Preview Before Applying -->
+              <div class="staged-box" id="inst-logo-staged" hidden>
+                <div class="staged-header">
+                  <span>Preview Before Applying</span>
+                  <span class="staged-meta" id="inst-logo-staged-meta"></span>
+                </div>
+                <div class="staged-body">
+                  <div class="staged-thumb" id="inst-logo-staged-thumb"></div>
+                  <div class="staged-actions">
+                    <button
+                      type="button"
+                      id="btn-apply-inst-logo"
+                      class="btn btn-primary btn-sm"
+                    >
+                      Apply Cover Logo
+                    </button>
+                    <button
+                      type="button"
+                      id="btn-cancel-inst-logo"
+                      class="btn btn-ghost btn-sm"
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Intelligent Alignment & Optional Manual Controls -->
+              <div class="alignment-panel">
+                <div class="alignment-top">
+                  <span class="alignment-title"
+                    >A4 Logo Sizing &amp; Alignment</span
+                  >
+                  <button
+                    type="button"
+                    id="btn-reset-logo-align"
+                    class="btn btn-ghost btn-sm"
+                  >
+                    Reset to Auto Alignment
+                  </button>
+                </div>
+
+                <div class="form-grid" style="margin-top: 8px">
+                  <div class="field full">
+                    <label for="select-logoSizingMode">Sizing Mode</label>
+                    <select id="select-logoSizingMode">
+                      <option value="auto">
+                        Automatic (Aspect-Ratio Safe, Default)
+                      </option>
+                      <option value="manual">Manual Dimensions</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="range-logoWidth"
+                      >Max / Box Width:
+                      <strong id="val-logoWidth">96px</strong></label
+                    >
+                    <input
+                      type="range"
+                      id="range-logoWidth"
+                      min="52"
+                      max="220"
+                      step="2"
+                      value="96"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="range-logoHeight"
+                      >Max / Box Height:
+                      <strong id="val-logoHeight">96px</strong></label
+                    >
+                    <input
+                      type="range"
+                      id="range-logoHeight"
+                      min="48"
+                      max="150"
+                      step="2"
+                      value="96"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="select-logoHAlign">Horizontal Align</label>
+                    <select id="select-logoHAlign">
+                      <option value="center">Center (Default)</option>
+                      <option value="left">Left</option>
+                      <option value="right">Right</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="select-logoVAlign">Vertical Align</label>
+                    <select id="select-logoVAlign">
+                      <option value="center">Center (Default)</option>
+                      <option value="top">Top</option>
+                      <option value="bottom">Bottom</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="range-logoTopSpace"
+                      >Top Spacing:
+                      <strong id="val-logoTopSpace">0px</strong></label
+                    >
+                    <input
+                      type="range"
+                      id="range-logoTopSpace"
+                      min="0"
+                      max="24"
+                      step="2"
+                      value="0"
+                    />
+                  </div>
+
+                  <div class="field">
+                    <label for="range-logoBottomSpace"
+                      >Bottom Spacing:
+                      <strong id="val-logoBottomSpace">8px</strong></label
+                    >
+                    <input
+                      type="range"
+                      id="range-logoBottomSpace"
+                      min="0"
+                      max="24"
+                      step="2"
+                      value="8"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Institution &amp; Department</h2>
+                <label class="toggle-inline">
+                  <input
+                    type="checkbox"
+                    data-vis="showDepartmentBanner"
+                    checked
+                  />
+                  <span>Show Dept. Banner</span>
+                </label>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="field-institutionName">Institution Name</label>
+                  <input
+                    type="text"
+                    id="field-institutionName"
+                    data-key="institutionName"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-institutionLocation"
+                    >Location / Address</label
+                  >
+                  <input
+                    type="text"
+                    id="field-institutionLocation"
+                    data-key="institutionLocation"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-institutionTagline"
+                    >Institutional Tagline (Optional)</label
+                  >
+                  <input
+                    type="text"
+                    id="field-institutionTagline"
+                    data-key="institutionTagline"
+                    placeholder="e.g., Affiliated with National University"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="field-departmentName"
+                    >Department Banner Text</label
+                  >
+                  <input
+                    type="text"
+                    id="field-departmentName"
+                    data-key="departmentName"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 4: TYPOGRAPHY, COLORS, BORDERS & SPACING -->
+          <section class="editor-tab-pane" id="tab-design">
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Academic Color Palette</h2>
+              </div>
+              <div class="preset-grid" id="color-presets">
+                <button
+                  type="button"
+                  class="preset-btn active"
+                  data-accent="#102a4c"
+                  data-secondary="#1e4976"
+                >
+                  <span class="swatch" style="background: #102a4c"></span>
+                  <span>ISTT Classic Navy</span>
+                </button>
+                <button
+                  type="button"
+                  class="preset-btn"
+                  data-accent="#7a1c1c"
+                  data-secondary="#992b2b"
+                >
+                  <span class="swatch" style="background: #7a1c1c"></span>
+                  <span>Harvard Crimson</span>
+                </button>
+                <button
+                  type="button"
+                  class="preset-btn"
+                  data-accent="#14453d"
+                  data-secondary="#1f6357"
+                >
+                  <span class="swatch" style="background: #14453d"></span>
+                  <span>Academic Emerald</span>
+                </button>
+                <button
+                  type="button"
+                  class="preset-btn"
+                  data-accent="#1f2937"
+                  data-secondary="#374151"
+                >
+                  <span class="swatch" style="background: #1f2937"></span>
+                  <span>Formal Charcoal</span>
+                </button>
+              </div>
+              <div class="form-grid" style="margin-top: 12px">
+                <div class="field">
+                  <label for="color-primary">Primary Accent Color</label>
+                  <input type="color" id="color-primary" value="#102a4c" />
+                </div>
+                <div class="field">
+                  <label for="color-text">Body Text Color</label>
+                  <input type="color" id="color-text" value="#111827" />
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="card-header">
+                <h2>Typography &amp; Alignment</h2>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="select-fontFamily">Font Family</label>
+                  <select id="select-fontFamily">
+                    <option value="georgia">
+                      Academic Serif (Georgia / Garamond)
+                    </option>
+                    <option value="times">
+                      Traditional Times (Times New Roman)
+                    </option>
+                    <option value="sans">
+                      Modern Clean Sans (System UI / Inter)
+                    </option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="range-fontScale"
+                    >Text Scale: <strong id="val-fontScale">100%</strong></label
+                  >
+                  <input
+                    type="range"
+                    id="range-fontScale"
+                    min="88"
+                    max="114"
+                    step="2"
+                    value="100"
+                  />
+                </div>
+                <div class="field">
+                  <label>Header Alignment</label>
+                  <div class="segmented" id="align-controls">
+                    <button type="button" data-align="left">Left</button>
+                    <button type="button" class="active" data-align="center">
+                      Center
+                    </button>
+                    <button type="button" data-align="right">Right</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="card-header">
+                <h2>A4 Page Frame &amp; Spacing</h2>
+              </div>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="select-borderStyle">Page Border Frame</label>
+                  <select id="select-borderStyle">
+                    <option value="double">
+                      Classic Double Academic Frame
+                    </option>
+                    <option value="single">
+                      Minimalist Single Solid Border
+                    </option>
+                    <option value="corner">
+                      Formal Corner Brackets + Rule
+                    </option>
+                    <option value="none">Borderless Clean Sheet</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="range-pagePadding"
+                    >Page Margin:
+                    <strong id="val-pagePadding">14mm</strong></label
+                  >
+                  <input
+                    type="range"
+                    id="range-pagePadding"
+                    min="10"
+                    max="22"
+                    step="1"
+                    value="14"
+                  />
+                </div>
+                <div class="field">
+                  <label for="range-sectionGap"
+                    >Section Spacing:
+                    <strong id="val-sectionGap">16px</strong></label
+                  >
+                  <input
+                    type="range"
+                    id="range-sectionGap"
+                    min="10"
+                    max="26"
+                    step="2"
+                    value="16"
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- RIGHT PANEL: Live Scaled A4 Preview Stage -->
+      <section
+        class="preview-panel"
+        id="preview-panel"
+        aria-label="Live A4 Cover Page Preview"
+      >
+        <div class="preview-toolbar no-print">
+          <div class="preview-meta">
+            <span class="dot-live"></span>
+            <span>Live A4 Sheet Preview (210 × 297 mm)</span>
+          </div>
+          <div class="zoom-controls">
+            <button
+              type="button"
+              id="btn-zoom-out"
+              class="icon-btn"
+              title="Zoom Out"
+              aria-label="Zoom Out"
+            >
+              −
+            </button>
+            <span id="zoom-label" class="zoom-label">Auto</span>
+            <button
+              type="button"
+              id="btn-zoom-in"
+              class="icon-btn"
+              title="Zoom In"
+              aria-label="Zoom In"
+            >
+              +
+            </button>
+            <button
+              type="button"
+              id="btn-zoom-fit"
+              class="btn btn-ghost btn-sm"
+              title="Fit to screen"
+            >
+              Fit
+            </button>
+          </div>
+        </div>
+
+        <div class="preview-viewport" id="preview-viewport">
+          <div class="a4-scale-wrapper" id="a4-scale-wrapper">
+            <!-- THE PRINTABLE A4 SHEET (210mm x 297mm) -->
+            <article
+              id="a4-sheet"
+              class="a4-sheet border-double"
+              aria-label="Assignment Cover Page A4 Document"
+            >
+              <div class="a4-inner-frame" id="a4-inner-frame">
+                <span class="corner-mark tl" aria-hidden="true"></span>
+                <span class="corner-mark tr" aria-hidden="true"></span>
+                <span class="corner-mark bl" aria-hidden="true"></span>
+                <span class="corner-mark br" aria-hidden="true"></span>
+
+                <!-- 1. Institutional Header -->
+                <header class="sheet-header" id="sheet-header">
+                  <div class="sheet-logo-stage" id="sheet-logo-stage">
+                    <div class="sheet-logo-box" id="sheet-logo-box"></div>
+                  </div>
+                  <h1 class="sheet-inst-name" id="out-institutionName"></h1>
+                  <p class="sheet-inst-loc" id="out-institutionLocation"></p>
+                  <p class="sheet-inst-tagline" id="out-institutionTagline"></p>
+                  <div class="sheet-dept-banner" id="sheet-dept-banner">
+                    <span id="out-departmentName"></span>
+                  </div>
+                </header>
+
+                <!-- 2. Main Document Type & Assignment Title -->
+                <div class="sheet-body" id="sheet-body">
+                  <div class="sheet-doc-type-wrap">
+                    <h2 class="sheet-doc-type" id="out-docType"></h2>
+                    <div class="sheet-doc-underline"></div>
+                  </div>
+
+                  <section class="sheet-title-box" id="sheet-title-box">
+                    <div
+                      class="sheet-box-label"
+                      id="out-assignmentTitleLabel"
+                    ></div>
+                    <div
+                      class="sheet-assignment-title"
+                      id="out-assignmentTitle"
+                    ></div>
+                    <div
+                      class="sheet-assignment-topic"
+                      id="out-assignmentTopic"
+                    ></div>
+                  </section>
+
+                  <!-- 3. Course Information Table -->
+                  <section class="sheet-info-section" id="sheet-course-section">
+                    <h3
+                      class="sheet-section-heading"
+                      id="out-courseSectionLabel"
+                    ></h3>
+                    <table class="sheet-info-table">
+                      <tbody>
+                        <tr>
+                          <th scope="row">Course Title</th>
+                          <td class="colon">:</td>
+                          <td id="out-courseTitle" class="val-strong"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Course Code</th>
+                          <td class="colon">:</td>
+                          <td id="out-courseCode"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Program</th>
+                          <td class="colon">:</td>
+                          <td id="out-program"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </section>
+
+                  <!-- 4. Academic Information Table -->
+                  <section
+                    class="sheet-info-section"
+                    id="sheet-academic-section"
+                  >
+                    <h3
+                      class="sheet-section-heading"
+                      id="out-academicSectionLabel"
+                    ></h3>
+                    <table class="sheet-info-table">
+                      <tbody>
+                        <tr>
+                          <th scope="row">Semester</th>
+                          <td class="colon">:</td>
+                          <td id="out-semester"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Academic Session</th>
+                          <td class="colon">:</td>
+                          <td id="out-academicSession"></td>
+                        </tr>
+                        <tr>
+                          <th scope="row">Submission Date</th>
+                          <td class="colon">:</td>
+                          <td id="out-submissionDate" class="val-strong"></td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </section>
+
+                  <!-- 5. Submitted To & Submitted By Grid -->
+                  <section
+                    class="sheet-submission-grid"
+                    id="sheet-submission-grid"
+                  >
+                    <div class="submission-card" id="sheet-submitted-to">
+                      <div
+                        class="submission-card-header"
+                        id="out-submittedToLabel"
+                      ></div>
+                      <div class="submission-card-body">
+                        <p class="person-name" id="out-teacherName"></p>
+                        <p
+                          class="person-detail"
+                          id="out-teacherDesignation"
+                        ></p>
+                        <p class="person-detail" id="out-teacherDepartment"></p>
+                        <p class="person-inst" id="out-teacherInstitution"></p>
+                      </div>
+                    </div>
+
+                    <div class="submission-card" id="sheet-submitted-by">
+                      <div
+                        class="submission-card-header"
+                        id="out-submittedByLabel"
+                      ></div>
+                      <div class="submission-card-body">
+                        <p class="person-name" id="out-studentName"></p>
+                        <p class="person-detail">
+                          <strong>Student ID:</strong>
+                          <span id="out-studentId"></span>
+                        </p>
+                        <p class="person-detail" id="out-studentProgram"></p>
+                        <p class="person-detail">
+                          <strong>Department:</strong>
+                          <span id="out-studentDepartment"></span>
+                        </p>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+
+                <!-- 6. Teacher's Signature & Institutional Footer -->
+                <footer class="sheet-footer-area">
+                  <div class="signature-row" id="sheet-signature-wrap">
+                    <div class="signature-box">
+                      <div class="signature-line"></div>
+                      <span
+                        class="signature-label"
+                        id="out-signatureLabel"
+                      ></span>
+                    </div>
+                  </div>
+                  <div class="sheet-bottom-bar" id="sheet-bottom-bar">
+                    <span id="out-footerText"></span>
+                  </div>
+                </footer>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Print Preview Modal (100% Scale Verification before Printing) -->
+    <div
+      id="print-modal"
+      class="modal-backdrop no-print"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Print Preview"
+    >
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <div>
+            <h3>A4 Print &amp; PDF Verification (100% Scale)</h3>
+            <p>
+              Tip: In your browser print dialog, select
+              <strong>Save as PDF</strong>, Paper Size <strong>A4</strong>,
+              Margins <strong>None</strong>, and enable
+              <strong>Background graphics</strong>.
+            </p>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="btn-modal-print" class="btn btn-primary">
+              Print / Save PDF
+            </button>
+            <button type="button" id="btn-modal-close" class="btn btn-ghost">
+              Close
+            </button>
+          </div>
+        </div>
+        <div class="modal-body" id="print-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div
+      id="toast"
+      class="toast no-print"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
